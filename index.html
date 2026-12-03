@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マヤ暦占い ― 生まれた日に刻まれた、あなたの暦</title>
+<meta name="description" content="生年月日を選ぶだけで、マヤ暦のKIN・太陽の紋章・銀河の音・ウェイブスペルがわかる占いアプリ。運勢、相性、相談、260日の暦まで。インストール不要・登録不要。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+/* アプリ本体（石灰岩の暦石）と同じ色と書体でそろえる */
+:root{color-scheme:light dark;
+--bg:light-dark(#eee5d3,#16110d);--card:light-dark(#f8f2e6,#221a14);--ink:light-dark(#2a1d14,#efe4d0);
+--mut:light-dark(#6e5c4c,#b5a48e);--line:light-dark(#cdbfa6,#3e3127);
+--r:#b8322a;--w:light-dark(#fbf8f1,#e9e2d4);--b:#2a5d9f;--y:#d9a521;--gold:light-dark(#9a6b12,#e2b84c)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Shippori Mincho B1",serif;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+section{padding:clamp(56px,9vw,112px) 0}
+.eyebrow{font-size:13px;letter-spacing:.2em;color:var(--gold);font-weight:700;margin:0 0 10px}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.3;margin:0 0 16px}
+.lead{color:var(--mut);max-width:40em;margin:0 0 36px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:12px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;font-size:17px;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ヘッダー */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:22px;height:22px}
+.logo i b{border-radius:2px}
+header nav{display:flex;gap:22px;font-size:14px}
+header nav a{text-decoration:none;color:var(--mut)}
+header nav a:hover{color:var(--ink)}
+header .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:760px){header nav{display:none}}
+
+/* ヒーロー */
+.hero{padding-top:clamp(40px,7vw,88px);position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.2;margin:0 0 20px;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--y) 55%,transparent) 0)}
+.hero p.lead{font-size:17px;margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.badges{display:flex;flex-wrap:wrap;gap:8px 18px;margin:26px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}
+.badges li::before{content:"◆";color:var(--gold);margin-right:6px;font-size:11px}
+.tz{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:clamp(14px,2.4vw,24px);box-shadow:inset 0 -10px 24px rgba(0,0,0,.08),0 24px 48px -28px rgba(60,30,10,.55)}
+.tz-grid{display:grid;grid-template-columns:repeat(13,1fr);gap:3px}
+.tz-grid span{aspect-ratio:1;border-radius:3px;opacity:.85;animation:glow 6s ease-in-out infinite}
+.tz-grid span.k{opacity:1;box-shadow:0 0 0 2px var(--gold);z-index:1}
+.tz-cap{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:12px}
+@keyframes glow{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.tz-grid span{animation:none}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+
+/* お試し */
+.try{background:var(--card);border-block:1px solid var(--line)}
+.tryform{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:28px}
+.tryform label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+select{font:inherit;font-size:17px;padding:10px 12px;min-height:50px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.result{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+.stone{aspect-ratio:1;border-radius:28px;background:radial-gradient(circle at 30% 25%,light-dark(#fffaf0,#3a2e24),var(--bg) 62%);border:2px solid var(--line);display:grid;place-items:center;text-align:center;padding:20px}
+.glyph{width:96px;height:96px;border-radius:24px;margin:0 auto 12px;display:grid;place-items:center;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.dots{display:flex;flex-direction:column;align-items:center;gap:5px}
+.dots .row{display:flex;gap:7px}
+.dots .dot{width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.dots .bar{width:56px;height:9px;border-radius:5px;background:var(--ink)}
+.glyph.w .dot,.glyph.w .bar{background:#2a1d14}
+.glyph.y .dot,.glyph.y .bar{background:#2a1d14}
+.glyph.r .dot,.glyph.r .bar,.glyph.b .dot,.glyph.b .bar{background:#fbf8f1}
+.stone .kin{font-family:"Shippori Mincho B1",serif;font-size:15px;color:var(--mut);letter-spacing:.1em}
+.stone .kin b{font-size:40px;color:var(--ink);display:block;line-height:1.1;letter-spacing:0}
+.res h3{font-size:clamp(24px,3vw,32px);margin:0 0 4px}
+.res .kw{color:var(--gold);font-weight:700;margin:0 0 10px}
+.res p{margin:0 0 14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:18px 0 22px}
+.facts div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mut)}
+.facts div b{display:block;color:var(--ink);font-size:15px}
+.more{font-size:14px;color:var(--mut)}
+@media(max-width:640px){.result{grid-template-columns:1fr}.stone{max-width:260px;margin:0 auto;width:100%}}
+
+/* マヤ暦とは */
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;font-family:"Shippori Mincho B1",serif}
+.eq .t{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;text-align:center;flex:1 1 180px}
+.eq .t b{display:block;font-size:44px;line-height:1.1}
+.eq .t span{font-family:"Zen Kaku Gothic New",sans-serif;font-size:14px;color:var(--mut)}
+.eq .op{font-size:34px;color:var(--gold)}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:32px}
+.four div{border-left:3px solid var(--gold);padding:4px 0 4px 16px}
+.four h3{font-size:19px;margin:0 0 4px}
+.four p{margin:0;color:var(--mut);font-size:15px}
+
+/* 機能 */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 24px 20px}
+.card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--ink);color:var(--bg);margin-bottom:14px}
+.card .ic svg{width:24px;height:24px;fill:currentColor}
+.card h3{font-size:22px;margin:0 0 6px;display:flex;align-items:baseline;gap:10px}
+.card h3 small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;color:var(--mut);font-weight:400}
+.card p{margin:0 0 12px;color:var(--mut);font-size:15px}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:14.5px}
+.card li{padding-left:18px;position:relative}
+.card li::before{content:"";position:absolute;left:2px;top:.7em;width:7px;height:7px;border-radius:2px;background:var(--gold)}
+
+/* 20の紋章 */
+.seals{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.seal{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.seal i{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:15px;border:1.5px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.seal b{display:block;font-size:15px;font-family:"Shippori Mincho B1",serif}
+.seal span{font-size:12.5px;color:var(--mut)}
+.cr{background:var(--r);color:#fbf8f1}.cw{background:var(--w);color:#2a1d14}.cb{background:var(--b);color:#fbf8f1}.cy{background:var(--y);color:#2a1d14}
+
+/* 安心ポイント */
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.points div{padding:20px;border:1px dashed var(--line);border-radius:18px}
+.points h3{font-size:18px;margin:0 0 6px}
+.points p{margin:0;font-size:14.5px;color:var(--mut)}
+
+/* ターミナル版 */
+.term{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:center}
+pre{margin:0;background:#1b1410;color:#efe4d0;border-radius:18px;padding:22px 24px;font:14px/1.7 ui-monospace,Consolas,monospace;overflow:auto;border:1px solid #3e3127}
+pre .p{color:#b5a48e}pre .g{color:#e2b84c}pre .r{color:#ff6b5e}
+code{font-family:ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}
+@media(max-width:820px){.term{grid-template-columns:1fr}}
+
+/* FAQ */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"＋";color:var(--gold)}
+details[open] summary::after{content:"－"}
+details p{margin:10px 0 0;color:var(--mut)}
+
+/* 最後のCTA */
+.final{text-align:center;background:var(--ink);color:var(--bg)}
+.final h2{color:var(--bg)}
+.final .lead{color:color-mix(in srgb,var(--bg) 75%,var(--ink));margin:0 auto 30px}
+.final .btn{background:var(--y);border-color:var(--y);color:#2a1d14}
+.final .stripe{display:flex;justify-content:center;gap:6px;margin-bottom:26px}
+.final .stripe b{width:28px;height:8px;border-radius:4px}
+footer{padding:28px 0;font-size:13px;color:var(--mut);text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><i aria-hidden="true"><b class="cr"></b><b class="cw"></b><b class="cb"></b><b class="cy"></b></i>マヤ暦占い</a>
+    <nav aria-label="ページ内リンク">
+      <a href="#try">ためしに占う</a>
+      <a href="#about">マヤ暦とは</a>
+      <a href="#features">できること</a>
+      <a href="#terminal">ターミナル版</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <a class="btn app-link" href="../public/index.html">アプリを開く</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ヒーロー -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">MAYAN CALENDAR ・ TZOLKIN 260</p>
+      <h1>生まれた日に<br>刻まれた、<em>あなたの暦。</em></h1>
+      <p class="lead">生年月日を選ぶだけで、マヤ暦の <b>KIN</b>・<b>太陽の紋章</b>・<b>銀河の音</b>・<b>ウェイブスペル</b> がわかります。今日の運勢から、大切な人との相性、人生の流れまで。石碑を読むような静けさで、あなたの260日の暦をひもときます。</p>
+      <div class="cta">
+        <a class="btn app-link" href="../public/index.html">いますぐ占う →</a>
+        <a class="btn ghost" href="#try">このページでKINを調べる</a>
+      </div>
+      <ul class="badges">
+        <li>インストール不要</li>
+        <li>会員登録なし</li>
+        <li>データは自分の端末だけに保存</li>
+      </ul>
+    </div>
+    <figure class="tz" style="margin:0" aria-label="ツォルキン（260日の暦盤）の図。縦20の紋章×横13の銀河の音。">
+      <div class="tz-grid" id="tz"></div>
+      <figcaption class="tz-cap"><span>ツォルキン ＝ 20の紋章 × 13の音</span><span id="tzToday"></span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- お試し -->
+<section class="try" id="try">
+  <div class="wrap">
+    <p class="eyebrow">TRY IT</p>
+    <h2>まずは、あなたのKINを。</h2>
+    <p class="lead">生年月日を選ぶと、その場でKINと太陽の紋章を表示します。計算はこのページの中だけで行い、どこにも送信しません。</p>
+    <form class="tryform" id="tf" onsubmit="return false">
+      <label for="yy">生まれた年<select id="yy"></select></label>
+      <label for="mm">月<select id="mm"></select></label>
+      <label for="dd">日<select id="dd"></select></label>
+    </form>
+    <div class="result" aria-live="polite">
+      <div class="stone" id="stone"></div>
+      <div class="res" id="res"></div>
+    </div>
+  </div>
+</section>
+
+<!-- マヤ暦とは -->
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow">ABOUT</p>
+    <h2>マヤ暦は、260日でめぐる「こころの暦」。</h2>
+    <p class="lead">古代マヤの人びとが使った暦「ツォルキン」は、20の紋章と13の音が組み合わさって260日でひとめぐりします。生まれた日がその中のどこにあたるかを表すのが「KIN（キン）」。KINから、あなたの持ち味や、いま流れているエネルギーを読み解きます。</p>
+    <div class="eq" role="img" aria-label="20の太陽の紋章 かける 13の銀河の音 は 260のKIN">
+      <div class="t"><b>20</b><span>太陽の紋章</span></div>
+      <div class="op">×</div>
+      <div class="t"><b>13</b><span>銀河の音</span></div>
+      <div class="op">＝</div>
+      <div class="t"><b>260</b><span>KIN（キン）</span></div>
+    </div>
+    <div class="four">
+      <div><h3>太陽の紋章</h3><p>あなたの本質や才能をあらわす20のシンボル。赤・白・青・黄の4色に分かれます。</p></div>
+      <div><h3>銀河の音</h3><p>「磁気」から「宇宙」までの13の音。物事への向き合い方やリズムを示します。</p></div>
+      <div><h3>ウェイブスペル</h3><p>13日ずつの波。内面に秘めたテーマと、その13日間の過ごし方がわかります。</p></div>
+      <div><h3>5つの紋章</h3><p>本人を中心に、ガイド・類似・反対・神秘の紋章。人との関わり方のヒントに。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- できること -->
+<section id="features" style="background:var(--card);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <p class="eyebrow">FEATURES</p>
+    <h2>6つの画面で、毎日つかえる。</h2>
+    <p class="lead">一度きりの占いで終わらない。家族や友だちを登録しておけば、毎日の運勢も相性も、ボタンひとつで見られます。</p>
+    <div class="feat">
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div>
+        <h3>占う <small>KINと5つの紋章</small></h3>
+        <p>生年月日から、あなたのKINをくわしく読み解きます。</p>
+        <ul><li>太陽の紋章・銀河の音・ウェイブスペル</li><li>ガイド・類似・反対・神秘の「5つの紋章」</li><li>地球家族、13の月の暦、KIN返りの日</li><li>家族や友だちを名前つきで登録</li></ul>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>運勢 <small>今日から人生まで</small></h3>
+        <p>今日・これからの13日間・1年・人生の流れを見渡せます。</p>
+        <ul><li>恋愛・仕事・お金などの分野別の運勢</li><li>相性の良い日に印がつく月のカレンダー</li><li>これから1年の良い月と12か月の流れ</li><li>生まれた年からの人生年表（起・承・転・結）</li></ul>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+        <h3>相性 <small>ふたりでも、グループでも</small></h3>
+        <p>ふたりの生年月日から、マヤ暦での相性を見ます。</p>
+        <ul><li>総合・恋愛・友人・仕事・家族の5つの観点</li><li>関係のタイプと、仲良くなるためのアドバイス</li><li>ふたりのKIN（合算KIN）が表す関係</li><li>家族や職場など3〜8人のグループ相性</li></ul>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/></svg></div>
+        <h3>相談 <small>おみくじと読み解き</small></h3>
+        <p>迷ったとき、気になることをマヤ暦に聞いてみる。</p>
+        <ul><li>占ってほしいことを書くと、KINと今日のエネルギーから回答</li><li>1日1回の「今日のマヤおみくじ」</li><li>登録した人それぞれにとっての今日</li><li>もうすぐの誕生日・KIN返りのお知らせ</li></ul>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></div>
+        <h3>暦 <small>マヤ暦の図鑑</small></h3>
+        <p>マヤ暦そのものを、辞典のように学べます。</p>
+        <ul><li>20の紋章と13の音の図鑑</li><li>5つの城・5つの地球家族・20のウェイブスペル</li><li>ツォルキン（260日の暦盤）を押して調べる</li><li>次に「その紋章の日」が来る日を探す</li></ul>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.6L5 21V4.5A1.5 1.5 0 0 1 6.5 3z"/></svg></div>
+        <h3>記録 <small>残して、振り返る</small></h3>
+        <p>占いの結果や毎日の気づきを、手元に残せます。</p>
+        <ul><li>占い・相性・相談の結果を保存</li><li>その日のKINと一緒に書ける「KIN日記」</li><li>結果を画像にしてシェア</li><li>バックアップと復元で機種変更も安心</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 20の紋章 -->
+<section id="seals">
+  <div class="wrap">
+    <p class="eyebrow">20 SEALS</p>
+    <h2>あなたは、どの紋章？</h2>
+    <p class="lead">20の太陽の紋章は、赤（始まり・情熱）、白（整理・洗練）、青（変化・変容）、黄（実り・完成）の4色がくり返し並んでいます。</p>
+    <div class="seals" id="seallist"></div>
+  </div>
+</section>
+
+<!-- 安心ポイント -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">POINTS</p>
+    <h2>気軽に、安心して。</h2>
+    <div class="points" style="margin-top:28px">
+      <div><h3>ブラウザで開くだけ</h3><p>アプリのインストールも会員登録もいりません。スマホでもパソコンでも使えます。</p></div>
+      <div><h3>データは端末の中だけ</h3><p>登録した人や日記は、お使いのブラウザの中にだけ保存されます。外のサーバーには送りません。</p></div>
+      <div><h3>家族みんなを登録</h3><p>名前と関係を登録しておけば、相性も運勢も選ぶだけ。毎日の「今日」が一覧で見られます。</p></div>
+      <div><h3>見やすいデザイン</h3><p>紋章の4色で塗り分けた画面。ライト・ダークの両方の表示に対応しています。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ターミナル版 -->
+<section id="terminal" style="background:var(--card);border-block:1px solid var(--line)">
+  <div class="wrap term">
+    <div>
+      <p class="eyebrow">FOR DEVELOPERS</p>
+      <h2>Pythonで動く、ターミナル版も。</h2>
+      <p>ブラウザを開かなくても、ターミナルからすぐに占えます。計算方法はWeb版とまったく同じ。KINの求め方がPythonのコードとして読めるので、勉強や確認にも使えます。</p>
+      <ul class="badges" style="margin-top:14px">
+        <li>Python 3.7 以上</li>
+        <li><code>pip install</code> 不要</li>
+        <li>Windowsのターミナルでも色つき表示</li>
+      </ul>
+    </div>
+<pre aria-label="ターミナル版の実行例"><span class="p">$</span> python maya.py
+
+<span class="g">＊＊＊ マヤ暦占い ＊＊＊</span>
+  1. 自分のKINを調べる
+  2. 相性占い
+  3. 人生年表
+  4. 終了
+番号を選んでください（1〜4）：1
+生年月日（例 1990/05/20）：<span id="tdate">1990/05/20</span>
+
+<span class="r" id="tline">  KIN 22   白い風・太陽の音</span></pre>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap" style="max-width:820px">
+    <p class="eyebrow">FAQ</p>
+    <h2>よくある質問</h2>
+    <details><summary>料金はかかりますか？</summary><p>アプリはブラウザで開くだけで使え、会員登録や購入の手続きはありません。</p></details>
+    <details><summary>2月29日生まれでも占えますか？</summary><p>占えます。マヤ暦（ドリームスペル）の数え方にならい、うるう日は数えず、2月29日は2月28日と同じKINとして扱います。</p></details>
+    <details><summary>何年生まれから調べられますか？</summary><p>1900年から今日までの生年月日に対応しています。存在しない日付（例：2月30日）を選ぶと、案内が表示されます。</p></details>
+    <details><summary>登録した人のデータはどこに保存されますか？</summary><p>お使いのブラウザの中（ローカルストレージ）だけに保存されます。機種を変えるときは「バックアップ」から書き出して、新しい端末で「バックアップから戻す」を使ってください。</p></details>
+    <details><summary>ほかのマヤ暦サイトとKINが違うことがあります。</summary><p>マヤ暦にはいくつかの数え方があります。このアプリは、2013年7月26日を KIN164 とする数え方で計算しています。</p></details>
+  </div>
+</section>
+
+<!-- 最後のCTA -->
+<section class="final">
+  <div class="wrap">
+    <div class="stripe" aria-hidden="true"><b class="cr"></b><b class="cw"></b><b class="cb"></b><b class="cy"></b></div>
+    <h2>今日のKINは、今日だけ。</h2>
+    <p class="lead">260日でめぐる暦の、きょうという一日。あなたと大切な人の暦を、ひらいてみませんか。</p>
+    <a class="btn app-link" href="../public/index.html">マヤ暦占いをはじめる →</a>
+  </div>
+</section>
+
+</main>
+<footer>マヤ暦占い ・ 占いの結果は、日々を楽しむためのヒントとしてお使いください。</footer>
+
+<script>
+{
+// アプリ本体と同じデータ（紋章・音）と計算方法
+const SEALS=[
+['赤い龍','r','誕生・育む・母性','面倒見がよく、生命力にあふれる人。人を育て、支えることに喜びを感じます。'],
+['白い風','w','魂・伝える・共感','感受性が豊かで、言葉や表現で人の心を動かす人。共感力がとても高いタイプです。'],
+['青い夜','b','夢・豊かさ・直感','自分の世界と夢を大切にする人。直感に従うほど豊かさを引き寄せます。'],
+['黄色い種','y','開花・気づき・探究','納得するまで掘り下げる探究者。準備を重ねて、やがて大きく花開きます。'],
+['赤い蛇','r','生命力・本能・情熱','集中力と行動力で一点突破する人。体の感覚と本能を信じると強いタイプです。'],
+['白い世界の橋渡し','w','つなぐ・おもてなし・手放す','人と人、場と場をつなぐ調整役。気配りとおもてなしの心が光ります。'],
+['青い手','b','達成・癒し・理解','手を動かして形にする実践派。経験を通して理解し、人を癒す力があります。'],
+['黄色い星','y','美・洗練・芸術','美意識が高く、完成度にこだわる人。本物を見抜く目を持っています。'],
+['赤い月','r','浄化・流れ・使命','新しい流れを生み出す改革者。使命感を持つと驚くほどの力を発揮します。'],
+['白い犬','w','愛・誠実・忠実','身近な人を心から大切にする誠実な人。家族や仲間への愛情が原動力です。'],
+['青い猿','b','遊び・ユーモア・ひらめき','場を明るくするひらめきの人。楽しむことが才能を開く鍵になります。'],
+['黄色い人','y','自由意志・知恵・影響','自分の道を自分で選ぶ知恵の人。人に流されず、信念で周りに影響を与えます。'],
+['赤い空歩く人','r','探究・空間・奉仕','人の役に立つことが喜びの人。好奇心が強く、広い世界へ踏み出していきます。'],
+['白い魔法使い','w','永遠・受容・魅惑','一途で誠実、自然と人を惹きつける人。受け入れることで魔法が起こります。'],
+['青い鷲','b','ヴィジョン・心・創造','先を見通す鋭い洞察力の持ち主。高い視点から全体を見渡せる人です。'],
+['黄色い戦士','y','知性・挑戦・勇気','困難に立ち向かう挑戦者。「なぜ？」を問い続ける知性が武器です。'],
+['赤い地球','r','舵取り・共時性・絆','仲間との絆を大切にするリーダー。シンクロニシティを感じ取る力があります。'],
+['白い鏡','w','無限・秩序・映し出す','物事の本質を見抜く正直な人。けじめと秩序を大切にします。'],
+['青い嵐','b','変容・自己発生・エネルギー','周りを巻き込む変化の力を持つ人。一度動き出すと止まらないパワーがあります。'],
+['黄色い太陽','y','光・普遍・生命','太陽のように皆を照らす存在。大らかで、周りを明るく包み込みます。']];
+const TONES=[['磁気','目的・統一'],['月','挑戦・二極'],['電気','奉仕・活性化'],['自己存在','形・定義'],['倍音','輝き・中心'],['律動','平等・バランス'],['共振','調律・チャネル'],['銀河','調和・模範'],['太陽','意図・脈動'],['惑星','具現化・完成'],['スペクトル','解放・手放す'],['水晶','協力・分かち合い'],['宇宙','存在・持久']];
+const CV={r:'var(--r)',w:'var(--w)',b:'var(--b)',y:'var(--y)'};
+
+const isLeap=y=>(y%4===0&&y%100!==0)||y%400===0;
+const nLeap=y=>Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400);
+// うるう日（2月29日）を数えない通し日数。2月29日は2月28日として扱う
+function serial(y,m,d){
+  if(m===2&&d===29)d=28;
+  const dt=new Date(Date.UTC(2000,m-1,d));dt.setUTCFullYear(y);
+  const days=Math.floor(dt.getTime()/864e5);
+  return days-(nLeap(y-1)+(isLeap(y)&&m>2?1:0));
+}
+const REF=serial(2013,7,26); // KIN164
+const kinOf=(y,m,d)=>((serial(y,m,d)-REF+163)%260+260)%260+1;
+const sealOf=k=>(k-1)%20+1, toneOf=k=>(k-1)%13+1;
+const wrap20=s=>(s-1+200)%20+1;
+const kinFrom=(s,t)=>{for(let k=1;k<=260;k++)if(sealOf(k)===s&&toneOf(k)===t)return k};
+const wsOf=k=>sealOf(k-(toneOf(k)-1));
+function rel(k){const s=sealOf(k),t=toneOf(k);const off=[8,0,12,4,16][t%5];let a=19-s;if(a<=0)a+=20;
+  return {guide:kinFrom(wrap20(s+off),t),analog:kinFrom(a,t),anti:kinFrom(wrap20(s+10),t),occult:261-k}}
+const sname=k=>SEALS[sealOf(k)-1][0];
+
+// マヤ数字（点と棒）
+function mayaNum(n){let h='<div class="dots" aria-hidden="true">';const dots=n%5,bars=Math.floor(n/5);
+  if(dots)h+='<div class="row">'+'<span class="dot"></span>'.repeat(dots)+'</div>';
+  h+='<span class="bar"></span>'.repeat(bars);return h+'</div>'}
+
+// ヒーローの暦盤
+const now=new Date(),todayK=kinOf(now.getFullYear(),now.getMonth()+1,now.getDate());
+const tz=document.getElementById('tz');let g='';
+for(let s=1;s<=20;s++)for(let c=0;c<13;c++){const k=c*20+s;g+=`<span style="background:${CV[SEALS[s-1][1]]};animation-delay:${((s*7+c*3)%26)/4}s"${k===todayK?' class="k" title="今日"':''}></span>`}
+tz.innerHTML=g;
+document.getElementById('tzToday').textContent=`今日は KIN${todayK}「${sname(todayK)}」`;
+
+// 紋章一覧
+document.getElementById('seallist').innerHTML=SEALS.map((s,i)=>`<div class="seal"><i class="c${s[1]}">${i+1}</i><div><b>${s[0]}</b><span>${s[2]}</span></div></div>`).join('');
+
+// お試しフォーム
+const yy=document.getElementById('yy'),mm=document.getElementById('mm'),dd=document.getElementById('dd');
+const opt=(a,b,sel)=>{let h='';for(let i=a;i<=b;i++)h+=`<option value="${i}"${i===sel?' selected':''}>${i}</option>`;return h};
+yy.innerHTML=(()=>{let h='';for(let i=now.getFullYear();i>=1900;i--)h+=`<option value="${i}"${i===1990?' selected':''}>${i}</option>`;return h})();
+mm.innerHTML=opt(1,12,5);
+function fillDays(){const y=+yy.value,m=+mm.value,last=new Date(y,m,0).getDate(),cur=Math.min(+dd.value||20,last);dd.innerHTML=opt(1,last,cur)}
+fillDays();
+function show(){
+  const y=+yy.value,m=+mm.value,d=+dd.value;
+  const k=kinOf(y,m,d),s=sealOf(k),t=toneOf(k),S=SEALS[s-1],T=TONES[t-1],W=SEALS[wsOf(k)-1],R=rel(k);
+  document.getElementById('stone').innerHTML=`<div><div class="glyph ${S[1]}" style="background:${CV[S[1]]}">${mayaNum(t)}</div><div class="kin">KIN<b>${k}</b></div></div>`;
+  document.getElementById('res').innerHTML=`<h3>${S[0]}</h3><p class="kw">${S[2]}</p><p>${S[3]}</p>
+  <div class="facts">
+   <div>銀河の音<b>${t}・${T[0]}</b>${T[1]}</div>
+   <div>ウェイブスペル<b>${W[0]}</b>13日の波</div>
+   <div>ガイド<b>${sname(R.guide)}</b>導いてくれる紋章</div>
+   <div>神秘<b>${sname(R.occult)}</b>隠れた力の紋章</div>
+  </div>
+  <p class="more">アプリでは、類似・反対の紋章、今日の運勢、相性、人生年表まで見られます。</p>
+  <a class="btn app-link" href="../public/index.html">続きをアプリで見る →</a>`;
+  document.getElementById('tdate').textContent=`${y}/${String(m).padStart(2,'0')}/${String(d).padStart(2,'0')}`;
+  const tl=document.getElementById('tline');tl.textContent=`  KIN ${k}   ${S[0]}・${T[0]}の音`;
+  tl.className={r:'r',w:'',b:'',y:'g'}[S[1]];tl.style.color={b:'#7fa8ff',w:'#fff'}[S[1]]||'';
+}
+yy.onchange=mm.onchange=()=>{fillDays();show()};dd.onchange=show;
+show();
+}
+</script>
+</body>
+</html>
