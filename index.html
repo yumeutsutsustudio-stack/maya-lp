@@ -161,7 +161,7 @@ footer{padding:28px 0;font-size:13px;color:var(--mut);text-align:center}
       <a href="#terminal">ターミナル版</a>
       <a href="#faq">よくある質問</a>
     </nav>
-    <a class="btn app-link" href="../public/index.html">アプリを開く</a>
+    <a class="btn app-link" href="app.html">アプリを開く</a>
   </div>
 </header>
 
@@ -175,7 +175,7 @@ footer{padding:28px 0;font-size:13px;color:var(--mut);text-align:center}
       <h1>生まれた日に<br>刻まれた、<em>あなたの暦。</em></h1>
       <p class="lead">生年月日を選ぶだけで、マヤ暦の <b>KIN</b>・<b>太陽の紋章</b>・<b>銀河の音</b>・<b>ウェイブスペル</b> がわかります。今日の運勢から、大切な人との相性、人生の流れまで。石碑を読むような静けさで、あなたの260日の暦をひもときます。</p>
       <div class="cta">
-        <a class="btn app-link" href="../public/index.html">いますぐ占う →</a>
+        <a class="btn app-link" href="app.html">いますぐ占う →</a>
         <a class="btn ghost" href="#try">このページでKINを調べる</a>
       </div>
       <ul class="badges">
@@ -355,7 +355,7 @@ footer{padding:28px 0;font-size:13px;color:var(--mut);text-align:center}
     <div class="stripe" aria-hidden="true"><b class="cr"></b><b class="cw"></b><b class="cb"></b><b class="cy"></b></div>
     <h2>今日のKINは、今日だけ。</h2>
     <p class="lead">260日でめぐる暦の、きょうという一日。あなたと大切な人の暦を、ひらいてみませんか。</p>
-    <a class="btn app-link" href="../public/index.html">マヤ暦占いをはじめる →</a>
+    <a class="btn app-link" href="app.html">マヤ暦占いをはじめる →</a>
   </div>
 </section>
 
@@ -442,7 +442,7 @@ function show(){
    <div>神秘<b>${sname(R.occult)}</b>隠れた力の紋章</div>
   </div>
   <p class="more">アプリでは、類似・反対の紋章、今日の運勢、相性、人生年表まで見られます。</p>
-  <a class="btn app-link" href="../public/index.html">続きをアプリで見る →</a>`;
+  <a class="btn app-link" href="app.html">続きをアプリで見る →</a>`;
   document.getElementById('tdate').textContent=`${y}/${String(m).padStart(2,'0')}/${String(d).padStart(2,'0')}`;
   const tl=document.getElementById('tline');tl.textContent=`  KIN ${k}   ${S[0]}・${T[0]}の音`;
   tl.className={r:'r',w:'',b:'',y:'g'}[S[1]];tl.style.color={b:'#7fa8ff',w:'#fff'}[S[1]]||'';
