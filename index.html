@@ -57,6 +57,11 @@ header .btn{min-height:40px;padding:0 16px;font-size:14px}
 @media (prefers-reduced-motion:reduce){.tz-grid span{animation:none}}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
 
+/* 動画（最初の画面のすぐ下） */
+.movie{padding-top:0}
+.movie video{display:block;width:100%;max-width:960px;max-height:80vh;height:auto;margin:0 auto;border-radius:20px;border:1px solid var(--line);background:#000}
+@media(max-width:640px){.movie video{border-radius:14px}}
+
 /* お試し */
 .try{background:var(--card);border-block:1px solid var(--line)}
 .tryform{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:28px}
@@ -183,6 +188,13 @@ footer{padding:28px 0;font-size:13px;color:var(--mut);text-align:center}
       <div class="tz-grid" id="tz"></div>
       <figcaption class="tz-cap"><span>ツォルキン ＝ 20の紋章 × 13の音</span><span id="tzToday"></span></figcaption>
     </figure>
+  </div>
+</section>
+
+<!-- 動画 -->
+<section class="movie">
+  <div class="wrap">
+    <video src="movie.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="マヤ暦占いの紹介動画"></video>
   </div>
 </section>
 
